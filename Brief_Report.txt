@@ -1,0 +1,47 @@
+AI Engineer Challenge - Support Emails Automation
+Generated on: 2025-09-05 16:18:12
+
+Problem Statement:
+Automate triage of support emails by categorizing messages, routing to the right team, estimating urgency, and drafting first-response templates.
+
+Dataset Overview:
+Total emails: 20
+Columns used: sender, subject, body, sent_date
+
+Categories:
+- ACCOUNT_ACCESS: login/verification/password issues
+- BILLING_PAYMENTS: billing, refund, invoice, subscription
+- TECHNICAL_API: API/integration/webhook/errors
+- GENERAL_QUERY: all remaining queries
+
+Methodology:
+1) Normalize text (lowercase, punctuation removal).
+2) Rule-based keyword matching to assign a primary category.
+3) Urgency scoring using keyword frequencies.
+4) Routing map per category and templated first-response emails.
+
+Results Snapshot (category distribution):
+- ACCOUNT_ACCESS: 14
+- BILLING_PAYMENTS: 5
+- TECHNICAL_API: 1
+
+Sample Classified Emails:
+• Subject: Help required with account verification
+  Category: ACCOUNT_ACCESS | Urgency: LOW | Route: Support - Account
+
+• Subject: General query about subscription
+  Category: ACCOUNT_ACCESS | Urgency: MEDIUM | Route: Support - Account
+
+• Subject: Immediate support needed for billing error
+  Category: BILLING_PAYMENTS | Urgency: HIGH | Route: Support - Billing
+
+Business Impact:
+- Faster first response with consistent templates.
+- Reduced manual triage via auto-routing.
+- Clear prioritization using urgency signals.
+
+Files Produced:
+- Predictions.csv (with category, urgency, routing, and auto-reply)
+- category_distribution.png (chart)
+- main.py (re-runnable pipeline)
+- README_Submission.txt (how to run)
